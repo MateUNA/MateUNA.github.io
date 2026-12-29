@@ -5,7 +5,7 @@
 //  - Datos de Google Apps Script (GET): primero red, y si no hay conexión se usa la última respuesta guardada.
 //  - Los POST (guardar respuestas) NO pasan por aquí: mateuna.js los encola en localStorage y los reenvía al volver la red.
 
-const VERSION = 'v6';                        // sube este número cada vez que quieras forzar una actualización
+const VERSION = 'v7';                        // sube este número cada vez que quieras forzar una actualización
 const STATIC_CACHE = `mateuna-static-${VERSION}`;
 const DATA_CACHE = 'mateuna-data';           // respuestas JSON de Apps Script (persiste entre versiones)
 
@@ -21,39 +21,23 @@ const LOCAL_ASSETS = [
   './mateuna.js',
   './materias.js',
   './entrenar.js',
-  './libs/tailwind.js',   // copia local de Tailwind (ver instrucciones); si no existe, se omite
+  './libs/tailwind.js',
   './mateuna.css',
   './manifest.json',
-  // preguntas y ejercicios (nombres tal como están en materias.js)
   './preguntas/p_mate1_175.csv',
   './preguntas/p_mate2_178.csv',
-  './preguntas/p_calc_int_756.csv',
   './preguntas/p_topologia_768.csv',
-  './preguntas/p_mod_matem_773.csv',
   './ejercicios/p_mate1_175.csv',
-  './ejercicios/p_mate2_178.csv',
-  './ejercicios/p_calc_int_756.csv',
-  './ejercicios/p_topologia_768.csv',
-  './ejercicios/p_mod_matem_773.csv',
-  './ejercicios.csv',
   './leitner/175.csv',
   './kim/175.csv',
-  './leitner/178.csv',
-  './kim/178.csv',
-  './leitner/756.csv',
-  './kim/756.csv',
-  './leitner/768.csv',
-  './kim/768.csv',
-  './leitner/773.csv',
-  './kim/773.csv',
-  // imágenes
   './assets/una_logo.png',
   './assets/mateDOS.png',
   './assets/topologo.jpg',
-  './assets/topologo.png',
   './assets/materias/175.svg',
   './assets/materias/756.svg',
-  './assets/materias/773.svg'
+  './assets/materias/773.svg',
+  './assets/materias/178.svg',
+  './assets/materias/768.svg'
 ];
 
 // URLs exactas que usan tus HTML
