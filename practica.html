@@ -91,8 +91,11 @@
       },
       error: function() { if (alFallar) alFallar(); }
     });
-    // primero el CSV de la materia activa; si no existe, el ejercicios.csv de siempre
-    cargar(materia.csvEjercicios, () => cargar('ejercicios.csv'));
+    // CSV de la materia activa; si no existe, se avisa en el selector
+    cargar(materia.csvEjercicios, () => {
+      const sel = document.getElementById('select-obj');
+      sel.innerHTML = '<option value="">Todavía no hay ejercicios de esta materia</option>';
+    });
   });
 
   function poblarObjetivos() {
