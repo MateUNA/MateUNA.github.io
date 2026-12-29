@@ -768,6 +768,7 @@ function loginOfflineMode() {
 function cambiarMateria(codigo) {
     const nueva = MATERIAS_CONFIG[codigo];
     if (!nueva) return;
+    if (!materiaDisponible(nueva)) { mostrarToast(`${nueva.nombre} estará disponible próximamente`, 'info'); return; }
 
     const yaEstaba = codigo === materiaActiva && localStorage.getItem('mateuna_materia_activa');
     if (yaEstaba) {
@@ -957,6 +958,15 @@ function renderMateriasSection() {
     if (!grid) return;
     grid.innerHTML = Object.values(MATERIAS_CONFIG).map(m => {
         const activa = m.codigo === materiaActiva;
+        if (!materiaDisponible(m)) {
+            return `
+            <div class="flex flex-col items-center gap-2 p-5 rounded-2xl border border-dashed border-slate-200 bg-slate-50 text-center opacity-60 cursor-not-allowed" aria-disabled="true">
+                ${logoMateriaHtml(m, 'w-16 h-16')}
+                <span class="font-bold text-slate-600 text-sm leading-tight">${esc(m.nombre)}</span>
+                <span class="text-xs text-slate-500">Código ${esc(m.codigos)}</span>
+                <span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">Próximamente</span>
+            </div>`;
+        }
         return `
             <button onclick="cambiarMateria('${m.codigo}')"
                 class="flex flex-col items-center gap-2 p-5 rounded-2xl border text-center transition ${
@@ -995,4 +1005,3 @@ function mostrarToast(msg, tipo = 'ok') {
 }
 
 window.addEventListener('beforeunload', () => localStorage.setItem('mateuna_total_study_seconds', totalStudySeconds));
-
