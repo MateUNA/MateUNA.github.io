@@ -31,6 +31,7 @@ const MATERIAS_CONFIG = {
   "178": {
     codigo: "178",
     codigos: "178 / 179",
+    proximamente: true, // sin contenido todavía: se muestra como "Próximamente"
     nombre: "Matemática II",
     logo: "./assets/mateDOS.png",
     scriptUrl: WEB_APP_URL_CENTRAL,
@@ -40,6 +41,7 @@ const MATERIAS_CONFIG = {
   "756": {
     codigo: "756",
     codigos: "756",
+    proximamente: true, // sin contenido todavía: se muestra como "Próximamente"
     nombre: "Cálculo Integral",
     logo: "./assets/materias/756.svg",
     scriptUrl: WEB_APP_URL_CENTRAL,
@@ -49,6 +51,7 @@ const MATERIAS_CONFIG = {
   "768": {
     codigo: "768",
     codigos: "768",
+    proximamente: true, // sin contenido todavía: se muestra como "Próximamente"
     nombre: "Topología",
     logo: "./assets/topologo.jpg",
     scriptUrl: WEB_APP_URL_CENTRAL,
@@ -60,6 +63,7 @@ const MATERIAS_CONFIG = {
   "773": {
     codigo: "773",
     codigos: "773",
+    proximamente: true, // sin contenido todavía: se muestra como "Próximamente"
     nombre: "Modelos Matemáticos",
     logo: "./assets/materias/773.svg",
     scriptUrl: WEB_APP_URL_CENTRAL,
@@ -68,8 +72,13 @@ const MATERIAS_CONFIG = {
   }
 };
 
+// Añadir ?dev=1 a la dirección muestra también las materias marcadas como "próximamente" (para probarlas)
+const MODO_DEV = /[?&]dev=1/.test(location.search);
+function materiaDisponible(m) { return !!m && (!m.proximamente || MODO_DEV); }
+
 let materiaActiva = localStorage.getItem('mateuna_materia_activa') || '175';
-if (!MATERIAS_CONFIG[materiaActiva]) materiaActiva = '175'; // por si se guardó un código que ya no existe
+// por si se guardó un código que ya no existe o que todavía no está disponible
+if (!materiaDisponible(MATERIAS_CONFIG[materiaActiva])) materiaActiva = '175';
 
 function getMateriaActual() {
   return MATERIAS_CONFIG[materiaActiva] || MATERIAS_CONFIG["175"];
